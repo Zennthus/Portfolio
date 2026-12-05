@@ -49,3 +49,5 @@ footer{padding:32px 0;border-top:1px solid var(--line);color:var(--mut);font-siz
  .inicio{grid-template-columns:1fr;padding:44px 0 56px}.foto{order:-1;width:180px;height:180px}
 }
 @media(prefers-reduced-motion:reduce){*{transition:none!important}html{scroll-behavior:auto}}
+
+.registro{width:100%;max-width:360px;justify-self:center;aspect-ratio:3/4;object-fit:cover;border-radius:14px}

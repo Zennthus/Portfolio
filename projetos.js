@@ -10,7 +10,7 @@ const PROJETOS = [
     tecnologias: ['HTML', 'CSS', 'JavaScript', 'Supabase'],
     imagens: [['assets/img/tela-resumo.webp', 'Resumo'], ['assets/img/tela-gastos.webp', 'Gastos'], ['assets/img/tela-garantias.webp', 'Garantias']],
     nota: 'Telas geradas a partir do código do app, com dados fictícios.',
-    demo: 'https://conteigastos.com.br',
+    demo: 'https://contei-gastos.com.br',
     github: '',
     desafios: ''
   }

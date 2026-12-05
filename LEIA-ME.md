@@ -9,15 +9,7 @@
 - obrigado.html: confirmação do formulário
 - assets/img: imagens
 
-## Opcional
-- Nome da faculdade e previsão de conclusão
-- LinkedIn
-- Fotos reais de montagem/manutenção
-- Link do código e desafios do Contei-Gastos
-
-## Publicar no Netlify
-1. No painel do site atual, abra Forms e ative "Enable form detection".
-2. Em Deploys, arraste a PASTA descompactada (a que contém index.html).
-3. Envie uma mensagem de teste pelo formulário e confira em Forms.
-4. Em Forms, configure a notificação por e-mail.
-Se mudar o endereço do site, atualize os links em index.html e no currículo.
+## Publicação (GitHub Pages)
+Endereço: https://zennthus.github.io/Portfolio/
+Settings > Pages > Deploy from a branch > Main, pasta / (root).
+O formulário usa o FormSubmit: no primeiro envio, confirme pelo e-mail de ativação.

@@ -5,13 +5,13 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Nathan Souza Gusso | Desenvolvimento de software e suporte em TI</title>
 <meta name="description" content="Portfólio de Nathan Souza Gusso, estudante de Engenharia de Software: criador do Contei-Gastos, com habilidades em desenvolvimento web e suporte técnico.">
-<link rel="canonical" href="https://meuportif-lio.netlify.app/">
+<link rel="canonical" href="https://zennthus.github.io/Portfolio/">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="pt_BR">
 <meta property="og:title" content="Nathan Souza Gusso | Portfólio">
 <meta property="og:description" content="Desenvolvimento de software e suporte técnico em TI.">
-<meta property="og:url" content="https://meuportif-lio.netlify.app/">
-<meta property="og:image" content="https://meuportif-lio.netlify.app/assets/img/og.jpg">
+<meta property="og:url" content="https://zennthus.github.io/Portfolio/">
+<meta property="og:image" content="https://zennthus.github.io/Portfolio/assets/img/og.jpg">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#4f46e5">
 <link rel="icon" type="image/png" href="assets/img/icone.png">
@@ -56,7 +56,7 @@
   <div class="grid">
     <article class="card"><h3>Desenvolvimento</h3><ul class="tags"><li>HTML</li><li>CSS</li><li>JavaScript</li><li>Aplicações web instaláveis</li></ul></article>
     <article class="card"><h3>Banco de dados</h3><ul class="tags"><li>Integração com Supabase</li><li>Autenticação</li><li>Armazenamento de arquivos</li></ul></article>
-    <article class="card"><h3>Ferramentas</h3><ul class="tags"><li>GitHub</li><li>Netlify</li></ul></article>
+    <article class="card"><h3>Ferramentas</h3><ul class="tags"><li>GitHub</li><li>Netlify</li><li>GitHub Pages</li></ul></article>
     <article class="card"><h3>Escritório, design e idiomas</h3><ul class="tags"><li>Word</li><li>Excel</li><li>PowerPoint</li><li>Noções de design gráfico</li><li>Inglês básico</li></ul></article>
     <article class="card"><h3>Hardware</h3><ul class="tags"><li>Montagem e manutenção</li><li>Diagnóstico</li><li>BIOS/UEFI</li><li>Compatibilidade de componentes</li></ul></article>
     <article class="card"><h3>Sistemas operacionais</h3><ul class="tags"><li>Instalação e configuração do Windows</li><li>Drivers</li><li>Otimização</li></ul></article>
@@ -65,7 +65,7 @@
 
 <section id="projetos">
   <h2>Projetos</h2>
-  <div id="lista-projetos"><noscript><p><a href="https://conteigastos.com.br">Contei-Gastos</a></p></noscript></div>
+  <div id="lista-projetos"><noscript><p><a href="https://contei-gastos.com.br">Contei-Gastos</a></p></noscript></div>
   <h3 class="sub">Repositórios públicos no GitHub</h3>
   <div class="grid" id="repos" aria-live="polite"><p class="mut"><a href="https://github.com/Zennthus">Ver meu GitHub</a></p></div>
 </section>
@@ -80,10 +80,11 @@
     <article class="card"><h3>Drivers e BIOS/UEFI</h3><p>Instalação de drivers e ajustes de firmware.</p></article>
     <article class="card"><h3>Problemas de software</h3><p>Resolução de erros e otimização do sistema.</p></article>
   </div>
-  <h3 class="sub">Registros práticos</h3>
+  <h3 class="sub">Registros práticos do meu trabalho com montagens de computadores</h3>
   <div class="grid">
     <!-- Troque cada div por: <img src="assets/img/montagem.webp" alt="descreva a foto" loading="lazy"> -->
-    <div class="vaga">[Adicionar foto real: montagem]</div><div class="vaga">[Adicionar foto real: manutenção]</div>
+    <img class="registro" src="assets/img/montagem.jpg" alt="Computador montado, visto de perto" loading="lazy">
+    <img class="registro" src="assets/img/manutencao.jpg" alt="Dois computadores montados, com ventoinhas iluminadas" loading="lazy">
   </div>
 </section>
 
@@ -114,9 +115,10 @@
   <p>E-mail: <a class="link" href="mailto:nathanssgusso@gmail.com">nathanssgusso@gmail.com</a></p>
   <p>GitHub: <a class="link" href="https://github.com/Zennthus" target="_blank" rel="noopener">github.com/Zennthus</a></p>
   <p>Cidade: Curitiba, PR</p>
-  <form name="contato" method="POST" action="/obrigado.html" data-netlify="true" netlify-honeypot="site">
-    <input type="hidden" name="form-name" value="contato">
-    <p hidden><label>Não preencha: <input name="site"></label></p>
+  <form method="POST" action="https://formsubmit.co/nathanssgusso@gmail.com">
+    <input type="hidden" name="_next" value="https://zennthus.github.io/Portfolio/obrigado.html">
+    <input type="hidden" name="_subject" value="Contato pelo portfólio">
+    <p hidden><label>Não preencha: <input name="_honey" tabindex="-1" autocomplete="off"></label></p>
     <label for="nome">Nome</label><input id="nome" name="nome" autocomplete="name" maxlength="100" required>
     <label for="email">E-mail</label><input id="email" name="email" type="email" autocomplete="email" maxlength="150" required>
     <label for="msg">Mensagem</label><textarea id="msg" name="mensagem" rows="5" maxlength="2000" required></textarea>
