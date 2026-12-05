@@ -1,0 +1,51 @@
+:root{--bg:#f5f7fb;--card:#fff;--line:#e5e7eb;--txt:#111827;--mut:#5b6472;--ac:#4f46e5;--link:#4f46e5}
+@media(prefers-color-scheme:dark){:root{--bg:#0f1115;--card:#181b22;--line:#2a2f3a;--txt:#e5e7eb;--mut:#9aa3b2;--link:#a5b4fc}}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:80px}
+body{background:var(--bg);color:var(--txt);font:16px/1.65 Inter,system-ui,-apple-system,"Segoe UI",sans-serif;overflow-wrap:break-word}
+img{max-width:100%;height:auto}
+.w{max-width:1040px;margin:0 auto;padding:0 22px}
+a{color:inherit;text-decoration:none}
+:focus-visible{outline:3px solid var(--link);outline-offset:2px}
+.pular{position:absolute;left:-999px}.pular:focus{left:8px;top:8px;z-index:20;background:var(--card);padding:8px}
+.topo{position:sticky;top:0;z-index:10;background:var(--bg);border-bottom:1px solid var(--line)}
+nav{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;min-height:64px}
+.logo{font-weight:800;color:var(--link)}
+#menu{display:flex;gap:22px;list-style:none;color:var(--mut)}
+#menu a{display:block;padding:8px 0}#menu a:hover,.link{color:var(--link)}
+#menu-btn{display:none;font:inherit;background:var(--card);color:var(--txt);border:1px solid var(--line);border-radius:8px;padding:8px 14px}
+.inicio{padding:76px 0 84px;display:grid;grid-template-columns:1fr auto;gap:48px;align-items:center}
+.sobretitulo{color:var(--link);font-weight:700;margin-bottom:10px}
+h1{font-size:clamp(2.1rem,5.5vw,3.5rem);line-height:1.12;letter-spacing:-.03em}
+h1 span{color:var(--link)}
+.lead{max-width:54ch;margin:20px 0 28px;font-size:1.1rem}
+.foto{width:270px;height:270px;border-radius:50%;object-fit:cover;border:5px solid var(--card);outline:2px solid var(--ac)}
+.btn{display:inline-block;font:inherit;font-weight:600;cursor:pointer;background:transparent;color:inherit;padding:12px 20px;border-radius:8px;border:1px solid var(--line);margin:0 8px 10px 0;transition:transform .2s,border-color .2s}
+.btn:hover{transform:translateY(-2px);border-color:var(--ac)}
+.btn.p{background:var(--ac);border-color:var(--ac);color:#fff}
+section{padding:64px 0;border-top:1px solid var(--line)}
+section>p{max-width:68ch;margin-bottom:12px}
+h2{font-size:1.8rem;margin-bottom:26px;letter-spacing:-.02em}
+h3{font-size:1.08rem;margin-bottom:8px}.sub{margin:40px 0 16px}
+.mut,.card p,figcaption{color:var(--mut)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(300px,100%),1fr));gap:16px}
+.card{display:block;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:24px;transition:border-color .2s}
+.card:hover{border-color:var(--ac)}
+.tags{display:flex;flex-wrap:wrap;gap:8px;list-style:none;margin:12px 0}
+.tags li{border:1px solid var(--line);border-radius:99px;padding:3px 12px;font-size:.88rem}
+.projeto{margin-bottom:16px}.projeto h3{font-size:1.8rem}
+.projeto h4{margin:18px 0 4px}.projeto ul.func{padding-left:20px;color:var(--mut)}
+.telas{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(220px,100%),1fr));gap:18px;margin:22px 0 8px;text-align:center}
+.telas img{max-width:260px;width:100%;border:1px solid var(--line);border-radius:18px}
+.vaga{display:grid;place-items:center;min-height:180px;border:2px dashed var(--line);border-radius:14px;color:var(--mut);text-align:center;padding:20px}
+mark{background:#fef3c7;color:#78350f;border-radius:4px;padding:0 6px}
+form{display:grid;gap:8px;max-width:560px;margin-top:22px}
+input,textarea{width:100%;font:inherit;color:inherit;background:var(--card);border:1px solid var(--line);border-radius:8px;padding:12px}
+form .btn{justify-self:start;margin-top:8px}
+footer{padding:32px 0;border-top:1px solid var(--line);color:var(--mut);font-size:.9rem}
+@media(max-width:760px){
+ .js #menu-btn{display:block}.js #menu{display:none;width:100%;flex-direction:column;gap:0;padding-bottom:12px}.js #menu.aberto{display:flex}
+ #menu{flex-wrap:wrap}
+ .inicio{grid-template-columns:1fr;padding:44px 0 56px}.foto{order:-1;width:180px;height:180px}
+}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}html{scroll-behavior:auto}}
