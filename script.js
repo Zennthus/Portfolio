@@ -43,19 +43,23 @@ fetch('https://api.github.com/users/Zennthus/repos?sort=updated&per_page=100')
 const DEST = 'nathanssgusso@gmail.com';
 const form = document.getElementById('form-contato');
 const status = document.getElementById('form-status');
+const ehCelular = /Android|iPhone|iPad|iPod/i.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
 form.addEventListener('submit', e => {
   e.preventDefault();
   const nome = form.nome.value.trim();
-  const assunto = `Contato pelo portfólio - ${nome}`;
-  const corpo = `Olá, Nathan! Meu nome é ${nome}.\n\n${form.mensagem.value.trim()}`;
+  const assunto = form.assunto.value.trim();
+  const corpo = `Olá, Nathan! Meu nome é ${nome}.\r\n\r\n${form.mensagem.value.trim().replace(/\r?\n/g, '\r\n')}`;
   const q = encodeURIComponent;
+  const mailto = `mailto:${DEST}?subject=${q(assunto)}&body=${q(corpo)}`;
   const gmail = `https://mail.google.com/mail/?view=cm&fs=1&to=${DEST}&su=${q(assunto)}&body=${q(corpo)}`;
   const outlook = `https://outlook.live.com/mail/0/deeplink/compose?to=${DEST}&subject=${q(assunto)}&body=${q(corpo)}`;
+  const sep = () => document.createTextNode(' · ');
   status.replaceChildren(
-    document.createTextNode('Se o seu app de e-mail não abriu, escolha: '),
-    el('a', { class: 'link', href: gmail, target: '_blank', rel: 'noopener' }, 'Gmail'),
-    document.createTextNode(' · '),
-    el('a', { class: 'link', href: outlook, target: '_blank', rel: 'noopener' }, 'Outlook')
+    document.createTextNode(ehCelular ? 'Se o app de e-mail não abriu, escolha: ' : 'Abrimos o Gmail em outra aba. Usa outro e-mail? Escolha: '),
+    el('a', { class: 'link', href: gmail, target: '_blank', rel: 'noopener' }, 'Gmail'), sep(),
+    el('a', { class: 'link', href: outlook, target: '_blank', rel: 'noopener' }, 'Outlook'), sep(),
+    el('a', { class: 'link', href: mailto }, 'App de e-mail')
   );
-  location.href = `mailto:${DEST}?subject=${q(assunto)}&body=${q(corpo)}`;
+  if (ehCelular) location.href = mailto;
+  else window.open(gmail, '_blank', 'noopener');
 });
