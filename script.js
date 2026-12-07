@@ -38,3 +38,31 @@ fetch('https://api.github.com/users/Zennthus/repos?sort=updated&per_page=100')
       el('h3', {}, r.name), el('p', {}, r.description || r.language || 'Ver código'))));
   })
   .catch(() => {}); // mantém o link para o GitHub
+
+// Formulário de contato: envia via FormSubmit (AJAX); se o serviço estiver fora do ar, abre o e-mail já preenchido
+const form = document.getElementById('form-contato');
+const status = document.getElementById('form-status');
+form.addEventListener('submit', async e => {
+  e.preventDefault();
+  const dados = new FormData(form);
+  if (dados.get('_honey')) return;
+  const btn = form.querySelector('button');
+  btn.disabled = true;
+  status.textContent = 'Enviando...';
+  try {
+    const ctrl = new AbortController();
+    const t = setTimeout(() => ctrl.abort(), 10000);
+    const r = await fetch('https://formsubmit.co/ajax/nathanssgusso@gmail.com', {
+      method: 'POST', headers: { Accept: 'application/json' }, body: dados, signal: ctrl.signal
+    });
+    clearTimeout(t);
+    const j = await r.json();
+    if (!r.ok || j.success === 'false' || j.success === false) throw new Error('falha');
+    location.href = 'obrigado.html';
+  } catch {
+    const corpo = `Nome: ${dados.get('nome')}\nE-mail: ${dados.get('email')}\n\n${dados.get('mensagem')}`;
+    status.textContent = 'O envio automático está indisponível. Abrindo seu aplicativo de e-mail com a mensagem pronta...';
+    location.href = 'mailto:nathanssgusso@gmail.com?subject=' + encodeURIComponent('Contato pelo portfólio') + '&body=' + encodeURIComponent(corpo);
+    btn.disabled = false;
+  }
+});
