@@ -51,3 +51,14 @@ footer{padding:32px 0;border-top:1px solid var(--line);color:var(--mut);font-siz
 @media(prefers-reduced-motion:reduce){*{transition:none!important}html{scroll-behavior:auto}}
 
 .registro{width:100%;max-width:360px;justify-self:center;aspect-ratio:3/4;object-fit:cover;border-radius:14px}
+
+.pc{display:grid;grid-template-columns:minmax(0,300px) 1fr;gap:40px;align-items:center;margin:0 0 48px}
+.pc.inv{grid-template-columns:1fr minmax(0,300px)}
+.pc.inv .registro{order:2}
+.pc .registro{width:100%;max-width:300px;justify-self:center;aspect-ratio:3/4;object-fit:cover;border-radius:18px;border:1px solid var(--line);box-shadow:0 18px 50px -12px rgba(0,0,0,.55)}
+.spec{list-style:none;margin:0;padding:26px 28px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px 28px;background:var(--card);border:1px solid var(--line);border-left:4px solid var(--ac);border-radius:16px}
+.spec li{display:flex;flex-direction:column;gap:4px;min-width:0}
+.spec li:last-child{grid-column:1/-1}
+.spec span{font-size:.74rem;text-transform:uppercase;letter-spacing:.09em;color:var(--ac);font-weight:600}
+.spec b{font-size:1.02rem;font-weight:600;overflow-wrap:anywhere}
+@media(max-width:760px){.pc,.pc.inv{grid-template-columns:1fr;gap:20px}.pc.inv .registro{order:0}.spec{grid-template-columns:1fr;padding:20px}}
