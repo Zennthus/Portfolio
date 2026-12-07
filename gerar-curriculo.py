@@ -14,7 +14,7 @@ def sec(titulo,pars=(),itens=()):
     s.extend(Paragraph(x,t) for x in pars);s.extend(Paragraph(x,b,bulletText='•') for x in itens)
 sec('Objetivo',['Busco uma oportunidade de primeiro emprego ou estágio, onde eu possa aplicar meus conhecimentos, desenvolver habilidades profissionais e contribuir com responsabilidade, comprometimento e organização.'])
 sec('Formação acadêmica',itens=['<b>Engenharia de Software</b> (ensino superior), cursando, período noturno','<b>Ensino Médio Técnico em Análise e Desenvolvimento de Sistemas</b>, Colégio Estadual Julio Szymanski. Conclusão: 2025'])
-sec('Cursos e qualificações',itens=['Hardware e Robótica','Pacote Office (Word, Excel, PowerPoint)','Inglês básico'])
+sec('Cursos e qualificações',itens=['Hardware e Robótica, Microcamp, Curitiba/PR (172 horas, 02/2021 a 02/2023)','Pacote Office (Word, Excel, PowerPoint)','Inglês básico'])
 sec('Habilidades técnicas',itens=['<b>Desenvolvimento:</b> HTML, CSS, JavaScript, aplicações web instaláveis','<b>Banco de dados:</b> integração com Supabase (autenticação e armazenamento)','<b>Ferramentas:</b> GitHub, Netlify, noções de design gráfico','<b>Hardware:</b> montagem, manutenção, diagnóstico, BIOS/UEFI, compatibilidade','<b>Sistemas:</b> instalação e configuração do Windows, drivers, otimização'])
 sec('Competências',['Organização e responsabilidade, facilidade de aprendizado, trabalho em equipe e boa comunicação.'])
 sec('Projeto',['<b>Contei-Gastos</b> - <a href="https://contei-gastos.com.br">contei-gastos.com.br</a>','Aplicação web gratuita para organizar gastos, notas e garantias, criada individualmente com HTML, CSS, JavaScript e Supabase.'],['Gastos, entradas, recorrências e contas a vencer','Anexo de comprovantes e controle de garantias'])
