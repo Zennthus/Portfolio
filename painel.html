@@ -40,6 +40,7 @@ footer{text-align:center;color:var(--mut);margin-top:32px}
     <h2>Últimos 30 dias</h2>
     <table><thead><tr><th>Dia</th><th>Pessoas</th><th>Visitas</th></tr></thead><tbody id="dias"></tbody></table>
     <button id="atualizar" type="button">Atualizar</button>
+    <button id="sair" type="button">Sair</button>
   </section>
   <footer>© 2026 Nathan S Gusso</footer>
 </main>
@@ -47,7 +48,32 @@ footer{text-align:center;color:var(--mut);margin-top:32px}
 const URL_BASE = 'https://okezalbkitusnnwbuwpv.supabase.co';
 const CHAVE = 'sb_publishable_HBiGgBb84D1nO_pelSx7tw_wf1KW49O'; // chave pública; quem protege os dados é o banco
 const $ = id => document.getElementById(id);
-let token = ''; // fica só na memória: ao fechar a página, pede a senha de novo
+let token = '';
+const SESSAO = 'portfolio_sessao'; // guarda a sessão (nunca a senha) para não deslogar ao recarregar
+const ler = () => { try { return localStorage.getItem(SESSAO); } catch { return null; } };
+const guardar = v => { try { v ? localStorage.setItem(SESSAO, v) : localStorage.removeItem(SESSAO); } catch {} };
+
+async function autenticar(tipo, corpo) {
+  token = '';
+  const s = await chamar(`/auth/v1/token?grant_type=${tipo}`, corpo);
+  token = s.access_token;
+  guardar(s.refresh_token);
+}
+
+async function restaurar() {
+  if (!ler()) return;
+  $('login').hidden = true;
+  $('msg').textContent = 'Carregando...';
+  try {
+    await autenticar('refresh_token', { refresh_token: ler() });
+    await carregar();
+  } catch (e) {
+    if (['400', '401', '403'].includes(e.message)) guardar(null); // sessão vencida; falha de internet não apaga
+    $('login').hidden = false;
+    $('dados').hidden = true;
+    $('msg').textContent = 'Não foi possível restaurar a sessão. Entre novamente ou recarregue.';
+  }
+}
 
 async function chamar(caminho, corpo) {
   const headers = { apikey: CHAVE, 'Content-Type': 'application/json' };
@@ -75,7 +101,7 @@ $('login').addEventListener('submit', async e => {
   e.preventDefault();
   $('msg').textContent = 'Entrando...';
   try {
-    token = (await chamar('/auth/v1/token?grant_type=password', { email: $('email').value.trim(), password: $('senha').value })).access_token;
+    await autenticar('password', { email: $('email').value.trim(), password: $('senha').value });
     $('senha').value = '';
     await carregar();
   } catch {
@@ -83,7 +109,13 @@ $('login').addEventListener('submit', async e => {
     $('msg').textContent = 'Não foi possível entrar. Confira e-mail e senha (só o dono tem acesso).';
   }
 });
-$('atualizar').addEventListener('click', () => carregar().catch(() => $('msg').textContent = 'Sessão expirada. Recarregue a página.'));
+$('atualizar').addEventListener('click', restaurar);
+$('sair').addEventListener('click', async () => {
+  guardar(null);
+  await fetch(`${URL_BASE}/auth/v1/logout?scope=local`, { method: 'POST', headers: { apikey: CHAVE, Authorization: `Bearer ${token}` } }).catch(() => {});
+  location.reload();
+});
+restaurar();
 </script>
 </body>
 </html>
