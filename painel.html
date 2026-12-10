@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Painel privado</title>
+<link rel="icon" href="assets/img/icone.png">
+<style>
+:root{color-scheme:light dark;--bg:#f7f7fb;--card:#fff;--txt:#17171f;--mut:#5f6070;--bd:#dddde8}
+@media (prefers-color-scheme:dark){:root{--bg:#0f0f17;--card:#191924;--txt:#ececf4;--mut:#a4a5b8;--bd:#2d2d3d}}
+*{box-sizing:border-box}[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--txt);font:16px/1.5 system-ui,sans-serif}
+main{max-width:640px;margin:0 auto;padding:40px 16px}
+input,button{width:100%;font:inherit;padding:12px;border-radius:10px;border:1px solid var(--bd);background:var(--card);color:inherit;margin-bottom:12px}
+button{background:#4f46e5;border-color:#4f46e5;color:#fff;cursor:pointer;font-weight:600}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:24px}
+.card{background:var(--card);border:1px solid var(--bd);border-radius:12px;padding:16px;color:var(--mut)}
+.card b{display:block;font-size:2rem;color:var(--txt)}
+table{width:100%;border-collapse:collapse;margin-bottom:24px}td,th{padding:8px;border-bottom:1px solid var(--bd);text-align:left}
+footer{text-align:center;color:var(--mut);margin-top:32px}
+</style>
+</head>
+<body>
+<main>
+  <h1>Visitas do portfólio</h1>
+  <form id="login">
+    <input id="email" type="email" autocomplete="username" placeholder="E-mail" required>
+    <input id="senha" type="password" autocomplete="current-password" placeholder="Senha" required>
+    <button>Entrar</button>
+  </form>
+  <p id="msg" role="status"></p>
+  <section id="dados" hidden>
+    <div class="grid">
+      <div class="card">Pessoas no total<b id="pessoas"></b></div>
+      <div class="card">Visitas no total<b id="visitas"></b></div>
+      <div class="card">Pessoas hoje<b id="pessoas_hoje"></b></div>
+      <div class="card">Pessoas em 7 dias<b id="pessoas_7_dias"></b></div>
+    </div>
+    <h2>Últimos 30 dias</h2>
+    <table><thead><tr><th>Dia</th><th>Pessoas</th><th>Visitas</th></tr></thead><tbody id="dias"></tbody></table>
+    <button id="atualizar" type="button">Atualizar</button>
+  </section>
+  <footer>© 2026 Nathan S Gusso</footer>
+</main>
+<script>
+const URL_BASE = 'https://okezalbkitusnnwbuwpv.supabase.co';
+const CHAVE = 'sb_publishable_HBiGgBb84D1nO_pelSx7tw_wf1KW49O'; // chave pública; quem protege os dados é o banco
+const $ = id => document.getElementById(id);
+let token = ''; // fica só na memória: ao fechar a página, pede a senha de novo
+
+async function chamar(caminho, corpo) {
+  const headers = { apikey: CHAVE, 'Content-Type': 'application/json' };
+  if (token) headers.Authorization = `Bearer ${token}`;
+  const r = await fetch(URL_BASE + caminho, { method: 'POST', headers, body: JSON.stringify(corpo) });
+  if (!r.ok) throw new Error(r.status);
+  return r.json();
+}
+
+async function carregar() {
+  const d = await chamar('/rest/v1/rpc/portfolio_ver_visitas', {});
+  ['pessoas', 'visitas', 'pessoas_hoje', 'pessoas_7_dias'].forEach(k => $(k).textContent = d[k]);
+  $('dias').replaceChildren(...d.dias.map(l => {
+    const tr = document.createElement('tr');
+    [l.dia.split('-').reverse().join('/'), l.pessoas, l.visitas].forEach(v => tr.insertCell().textContent = v);
+    return tr;
+  }));
+  try { localStorage.setItem('portfolio_dono', '1'); } catch {} // este aparelho deixa de ser contado
+  $('login').hidden = true;
+  $('dados').hidden = false;
+  $('msg').textContent = '';
+}
+
+$('login').addEventListener('submit', async e => {
+  e.preventDefault();
+  $('msg').textContent = 'Entrando...';
+  try {
+    token = (await chamar('/auth/v1/token?grant_type=password', { email: $('email').value.trim(), password: $('senha').value })).access_token;
+    $('senha').value = '';
+    await carregar();
+  } catch {
+    token = '';
+    $('msg').textContent = 'Não foi possível entrar. Confira e-mail e senha (só o dono tem acesso).';
+  }
+});
+$('atualizar').addEventListener('click', () => carregar().catch(() => $('msg').textContent = 'Sessão expirada. Recarregue a página.'));
+</script>
+</body>
+</html>
