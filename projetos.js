@@ -21,7 +21,7 @@ const PROJETOS = [
     problema: 'Clientes ligando para saber do conserto e orçamentos aprovados só por conversa, sem registro.',
     funcionalidades: ['Cadastro de pedidos com situação (recebido, analisado, em conserto, pronto, entregue)', 'Link de acompanhamento para o cliente, sem precisar de conta', 'Orçamento com valor, prazo e garantia, e autorização por assinatura no celular', 'Envio de fotos e vídeos ao cliente', 'Várias lojas por conta e modo para impressão 3D', 'Cobrança de assinatura automática com Stripe', 'Login com e-mail e recuperação de senha'],
     tecnologias: ['HTML', 'CSS', 'JavaScript', 'Supabase', 'Cloudflare', 'Stripe'],
-    imagens: [['assets/img/tela-pedido-login.webp', 'Login'], ['assets/img/tela-pedido-lista.webp', 'Pedidos'], ['assets/img/tela-pedido-cliente.webp', 'Cliente']],
+    imagens: [['assets/img/tela-pedido-login.jpg', 'Login'], ['assets/img/tela-pedido-lista.jpg', 'Pedidos'], ['assets/img/tela-pedido-cliente.jpg', 'Cliente']],
     nota: 'Telas geradas a partir do código do app, com dados fictícios.',
     demo: 'https://rastreio-conserto.nathanssgusso.workers.dev',
     github: '',
